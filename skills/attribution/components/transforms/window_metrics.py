@@ -44,16 +44,17 @@ def _platform_stat(overview_obj, provider_key):
     return {"spend": 0, "revenue": 0, "roas": 0, "clicks": 0, "cpc": 0}
 
 
-def _sum_perf(perf):
-    """Sum a get_campaign_performance payload into platform-reported totals.
+def _sum_perf(insights, purchases_key):
+    """Sum a Pinterest or TikTok campaign-insights payload into totals.
 
-    Used for Pinterest/TikTok, which have no live-API insights tool. Returns the
-    platform-reported purchase count (TikTok orders / Pinterest checkouts) plus
-    impressions and clicks. Empty/missing payloads collapse to zeros.
+    Used for Pinterest/TikTok. Returns the platform-reported purchase count
+    (``purchases_key``: ``checkouts`` for Pinterest, ``orders`` for TikTok,
+    TikTok's complete-payment count) plus impressions and clicks. Empty/missing
+    payloads collapse to zeros.
     """
-    campaigns = (perf or {}).get("campaigns") or []
+    campaigns = (insights or {}).get("campaigns") or []
     return {
-        "purchases": sum((c.get("purchases") or 0) for c in campaigns),
+        "purchases": sum((c.get(purchases_key) or 0) for c in campaigns),
         "impressions": sum(int(c.get("impressions") or 0) for c in campaigns),
         "clicks": sum(int(c.get("clicks") or 0) for c in campaigns),
     }
@@ -161,12 +162,12 @@ def _compute_window(window_key, windows, daily, daily_spend_for, fx):
     google_imp = sum(int(c.get("impressions") or 0) for c in w["google"]["campaigns"])
     google_clk = sum(int(c.get("clicks") or 0) for c in w["google"]["campaigns"])
 
-    # Pinterest/TikTok counts come from get_campaign_performance (platform-reported
-    # orders/checkouts + impressions/clicks). Spend/revenue still come from the
-    # overview above — the campaign feed's spend is in the ad-account currency,
-    # the overview is already converted to store currency.
-    pinterest_perf = _sum_perf(w.get("pinterest_perf"))
-    tiktok_perf = _sum_perf(w.get("tiktok_perf"))
+    # Pinterest/TikTok counts come from get_pinterest_campaign_insights and
+    # get_tiktok_campaign_insights (platform-reported checkouts/orders +
+    # impressions/clicks). Spend/revenue still come from the overview above,
+    # so every spend and ROAS figure in the report has one source.
+    pinterest_perf = _sum_perf(w.get("pinterest"), "checkouts")
+    tiktok_perf = _sum_perf(w.get("tiktok"), "orders")
 
     # ---- Daily NC-ROAS series (Acquisition MER over time) --------------------
     end_date = dt.date.fromisoformat(w["end"])
@@ -272,7 +273,7 @@ def _compute_window(window_key, windows, daily, daily_spend_for, fx):
         "klaviyo": ("Klaviyo", "klaviyo", None, None, 0),
         # Pinterest/TikTok now carry platform-reported spend + revenue (overview) and
         # the platform-reported purchase count (TikTok orders / Pinterest checkouts,
-        # via get_campaign_performance), so Spend, Revenue, CPA and ROAS all populate.
+        # via the Pinterest/TikTok campaign-insights tools), so Spend, Revenue, CPA and ROAS all populate.
         "tiktok": ("TikTok", "tiktok", round(tiktok_perf["purchases"]), tiktok_in_rev_eur, tiktok_spend_eur),
         "pinterest": ("Pinterest", "pinterest", round(pinterest_perf["purchases"]), pinterest_in_rev_eur, pinterest_spend_eur),
         "microsoft": ("Microsoft Ads", "microsoft", None, None, 0),
