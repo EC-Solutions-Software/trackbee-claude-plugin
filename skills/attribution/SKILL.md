@@ -128,11 +128,10 @@ needed when modifying a component or designing a new variant.
 
 ## MCP calls (exact set)
 
-Make exactly these calls. Call `tool__get_campaign_performance` **only for
-Pinterest and TikTok** (the rows below) — they have no live-API insights tool,
-so it's the only source of their platform-reported purchases. **Do not call it
-for Meta or Google**: there its data overlaps with
-`tool__get_*_campaign_insights` and just bloats context.
+Make exactly these calls. Call `tool__get_pinterest_campaign_insights` and
+`tool__get_tiktok_campaign_insights` **only for the platform-reported
+purchases, impressions and clicks** of Pinterest and TikTok (the rows below).
+Their spend and revenue come from `overview.json`.
 
 | Filename | Tool | Notes |
 | --- | --- | --- |
@@ -142,8 +141,8 @@ for Meta or Google**: there its data overlaps with
 | `platform_funnel.json` / `platform_funnel_7d.json` / `platform_funnel_3d.json` | `tool__get_platform_funnel_breakdown` | One per window. Drives Channel Attribution sessions / TrackBee orders / revenue. |
 | `meta.json` / `meta_7d.json` / `meta_3d.json` | `tool__get_meta_campaign_insights` with `status_filter="all"` | One per window. Used for impressions, CTR, CPM, and in-platform purchase counts only. **Pass `status_filter="all"`** so campaigns that ran during the window but are paused now are still counted — the default (`active`) drops them and undercounts the window. |
 | `google.json` / `google_7d.json` / `google_3d.json` | `tool__get_google_campaign_insights` with `status_filter="all"` | One per window. Used for impressions, CTR, CPM, and in-platform conversion counts only. **Pass `status_filter="all"`** so campaigns active during the window but paused now are still counted (the default `active` undercounts). |
-| `pinterest_perf.json` / `pinterest_perf_7d.json` / `pinterest_perf_3d.json` | `tool__get_campaign_performance` with `platform="pinterest"` | One per window. Platform-reported purchases (Pinterest checkouts) + impressions/clicks for the Channel Attribution and Platform Overview rows. **Spend/revenue/ROAS still come from `overview.json`, not here** — this spend is in the ad-account currency, not `store_currency`. |
-| `tiktok_perf.json` / `tiktok_perf_7d.json` / `tiktok_perf_3d.json` | `tool__get_campaign_performance` with `platform="tiktok"` | One per window. Platform-reported purchases (TikTok orders) + impressions/clicks. Spend/revenue/ROAS come from `overview.json`, same as Pinterest. |
+| `pinterest.json` / `pinterest_7d.json` / `pinterest_3d.json` | `tool__get_pinterest_campaign_insights` with `status_filter="all"` | One per window. Used for platform-reported purchases (`checkouts`), `impressions` and `clicks` (paid clickthroughs) only. **Pass `status_filter="all"`** so campaigns that ran in the window but are paused now are counted. **Read every page**: while `next_offset` is not null, call again with `offset` set to it; a total over one page is lower than the truth. Stage `{"result": {"campaigns": [<rows of all pages>]}}`, each row reduced to `campaign_id`, `checkouts`, `impressions`, `clicks`. |
+| `tiktok.json` / `tiktok_7d.json` / `tiktok_3d.json` | `tool__get_tiktok_campaign_insights` with `status_filter="all"` | One per window. Used for platform-reported purchases (`orders`, TikTok's complete-payment count), `impressions` and `clicks` only. Same `status_filter="all"` and paging rules as Pinterest. Stage `{"result": {"campaigns": [<rows of all pages>]}}`, each row reduced to `campaign_id`, `orders`, `impressions`, `clicks`. |
 | `touchpoints.json` | `tool__get_platform_footprints` + per-platform `tool__get_platform_breakdown` | Customer-journey scaffolding — see §Customer Journeys adapter. |
 | `j_meta.json`, `j_google.json`, `j_klaviyo.json`, `j_tiktok.json`, `j_pinterest.json`, `j_email.json` | `tool__get_platform_journeys` | One per top channel — see §Customer Journeys adapter. |
 

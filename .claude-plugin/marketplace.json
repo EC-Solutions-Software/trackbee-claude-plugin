@@ -5,6 +5,6 @@
     "name": "trackbee-claude-plugin",
     "source": "./",
     "description": "TrackBee Insights skills that build self-contained Live Artifacts as a Claude plugin",
-    "version": "1.0.0"
+    "version": "1.1.0"
   }]
 }
