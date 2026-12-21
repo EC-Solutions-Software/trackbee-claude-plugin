@@ -1,29 +1,34 @@
 # TrackBee Claude Plugin
 
-> **Note:** Building Live Artifacts only works in **Claude CoWork**. Other Claude clients can still run the skills, but they will not render the Live Artifact.
+Connect [TrackBee Insights](https://docs.trackbee.ai/docs/insights-mcp) with your TrackBee account. You need access to the selected Shopify store and a plan that includes the requested data. Platform reports depend on connected accounts.
 
-TrackBee Insights Claude plugin. Each skill below is invoked through its `/<name>` slash command — the plugin provides the trigger. An active TrackBee Insights connection is required. Type any of the following:
+Workflows and dashboard builders are included in this plugin. Reports run once by default. Saving a Live Artifact in Claude Cowork or scheduling a recurring refresh requires your approval and client support. A refresh reads the approved stores and updates the same report. Dashboard files can contain sensitive business data.
+
+TrackBee records operational usage. Feedback is sent only at your request. Saved strategy answers are shared store settings. See the [privacy policy](https://www.trackbee.io/privacy-policy) or contact [TrackBee support](mailto:support@trackbee.io).
+
+## Skills
 
 - `/discover-insights` — getting-started entry point: pick a store, see what TrackBee Insights can answer, and route to the right skill.
 - `/check-tracking-setup` — check which ad and analytics platforms are connected for a store and whether each connection is set up correctly.
-- `/analyze-ad-performance` — build the Ad Performance Dashboard: Meta + Google campaigns with a KPI bar, a sortable per-campaign / per-ad table (spend, ROAS, frequency, reach, CTR, CPC and more), and per-platform key observations, packaged as one Live Artifact.
-- `/attribution` — build the Attribution Overview: Executive Summary, Blended Overview, Platform Overview, Channel Attribution, Customer Journeys, a Store Funnel Analysis, and a "Where to go next" prompt dock, packaged as one self-contained Live Artifact.
-- `/creatives-report` — build the Creatives Report Dashboard: present each spending ad's last-7-day statistics (spend, ROAS, frequency, reach, net-new-reach share, purchases, new-customer share, 1d/28d), grouped by product and format, packaged as one self-contained Live Artifact.
-- `/growth-report` — build the Growth Report: a last-7-days vs prior-7-days narrative answer to "what's driving profitable growth?", a what's-working / what's-breaking split, and the full TrackBee growth metric framework, packaged as one self-contained Live Artifact.
-- `/daily-store-pulse` — the fast morning check-in across every store: a portfolio summary of which stores have a flagged anomaly today plus one pulse card per store (KPI tiles vs a trailing-7-day baseline, month-to-date pacing, anomalies + Meta flags, top movers, a go-deeper dock) with a client-side store filter, packaged as one Live Artifact.
-- `/performance` — investigate ad-account performance: diagnose drops, surface what changed, and recommend next moves.
-- `/diagnose-audience-health` — investigate frequency, reach saturation, and audience overlap across ad sets.
-- `/find-undervalued-ads` — surface high-performing creatives with low spend that deserve more budget.
-- `/scale-ads-profitably` — identify which ads to scale and at what cadence, based on ROAS, spend headroom, and audience saturation.
-- `/audit-creatives` — audit ad creatives: detect fatigue, compare content types, measure creative lifetime, and propose what to create next.
-- `/audit-klaviyo-campaign-creatives` — review a Klaviyo campaign's actual creative before or after it sends: either the individual images, or the finished email rendered as a shopper sees it. Covers email, SMS/MMS and push, and needs your Klaviyo connector.
+- `/analyze-ad-performance` — build the Ad Performance Dashboard: Meta + Google campaigns with a KPI bar, a sortable per-campaign / per-ad table (spend, ROAS, frequency, reach, CTR, CPC and more), and per-platform key observations, available as an HTML report.
+- `/attribution` — build the Attribution Overview: Executive Summary, Blended Overview, Platform Overview, Channel Attribution, Customer Journeys, a Store Funnel Analysis, and a "Where to go next" prompt dock, available as an HTML report.
+- `/creatives-report` — build the Creatives Report Dashboard: present each spending ad's last-7-day statistics (spend, ROAS, frequency, reach, net-new-reach share, purchases, new-customer share, 1d/28d), grouped by product and format, available as an HTML report.
+- `/growth-report` — build the Growth Report: a last-7-days vs prior-7-days narrative answer to "what's driving profitable growth?", a what's-working / what's-breaking split, and the full TrackBee growth metric framework, available as an HTML report.
+- `/daily-store-pulse` — a morning check-in across selected stores: a portfolio summary of which stores have a flagged anomaly today plus one pulse card per store (KPI tiles vs a trailing-7-day baseline, month-to-date pacing, anomalies + Meta flags, top movers, a go-deeper dock) with a client-side store filter, available as an HTML report.
+- `/performance` — investigate ad-account performance: compare performance and changes in campaign delivery.
+- `/diagnose-audience-health` — compare frequency, reach and advertising costs over time.
+- `/find-undervalued-ads` — compare Meta ad returns across attribution windows.
+- `/scale-ads-profitably` — compare channel returns with a break-even target and identify cost and attribution assumptions.
+- `/audit-creatives` — audit ad creatives: detect fatigue, compare content types, and measure creative lifetime.
+- `/audit-klaviyo-campaign-creatives` — review a selected campaign or draft through an authorized Klaviyo connection. Visual review shares selected public image URLs with TrackBee after confirmation.
+- `/overtracking` — compare platform purchase claims with Shopify orders and investigate possible duplicate events.
 - `/store-funnel` — quick text read on the store conversion funnel (page view → product view → add to cart → checkout started → order) with the step-to-step drop-off and the single biggest leak named first; for a visual, persistent funnel use `/attribution`.
-- `/discuss-artifact` — answer follow-up questions about a Live Artifact already open in the conversation.
+- `/discuss-artifact` — answer dashboard questions from fresh figures for the specified store and period.
 - `/get-help-faq` — troubleshooting and FAQ for common questions and stuck states.
-- `/product-feedback` — share what's missing or could be improved in TrackBee Insights (also surfaces on its own after a few questions).
+- `/product-feedback` — share what's missing or could be improved in TrackBee Insights.
 - `/tailor-insights` — set up or update your marketing-strategy context (goals, strategy) so TrackBee Insights tailors its answers to you; captures your own context, does not report store numbers.
 
-Skills that render a Live Artifact (`analyze-ad-performance`, `attribution`, `creatives-report`, `daily-store-pulse`, `growth-report`) ship their build pipeline here. Every other skill is a minimal `SKILL.md` that delegates to the TrackBee Insights MCP at invocation time.
+The five dashboard skills include their build components. Other workflows run directly from the installed skill files.
 
 ## Layout
 

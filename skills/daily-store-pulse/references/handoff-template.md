@@ -9,7 +9,7 @@ sentences** plus the artifact link — the pulse does the talking.
 [TrackBee daily store pulse](computer:///<abs-path-to-html>)
 
 <K of M> stores flagged an anomaly today — <flagged store names>. The rest had
-nothing flagged. Live artifact created and a daily 08:00 refresh is scheduled.
+nothing flagged.
 ```
 
 When nothing is flagged:
@@ -17,8 +17,7 @@ When nothing is flagged:
 ```
 [TrackBee daily store pulse](computer:///<abs-path-to-html>)
 
-No anomalies flagged across all <M> stores this morning. Live artifact
-created and a daily 08:00 refresh is scheduled.
+No anomalies flagged across all <M> stores this morning.
 ```
 
 ## Example
@@ -27,8 +26,7 @@ created and a daily 08:00 refresh is scheduled.
 [TrackBee daily store pulse](computer://<workspace>/trackbee-daily-store-pulse-2026-06-03.html)
 
 2 of 4 stores flagged an anomaly today — <STORE_A> (a revenue anomaly and a
-Meta creative-limited flag) and <STORE_B>. The rest had nothing flagged. Live
-artifact created and a daily 08:00 refresh is scheduled.
+Meta creative-limited flag) and <STORE_B>. The rest had nothing flagged.
 ```
 
 ## What NOT to print
@@ -37,6 +35,5 @@ artifact created and a daily 08:00 refresh is scheduled.
 - Don't run the deep analysis in the hand-off. The pulse points at the
   go-deeper dock; let the user click through to `/performance`,
   `/scale-ads-profitably`, or `/attribution`.
-- Don't ask which store to look at — the artifact already covers all of them
-  and the filter narrows them.
+- Summarize only the stores included in the report.
 - Don't explain the methodology — the footer and `dashboard-spec.md` cover it.

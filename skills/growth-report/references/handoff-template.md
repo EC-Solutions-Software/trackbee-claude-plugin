@@ -9,8 +9,7 @@ sentences** plus the artifact link — the report does the talking.
 [<Store Name> growth report](computer:///<abs-path-to-html>)
 
 Revenue <current> (<signed WoW%>), MER <current> (<signed WoW%>). The most
-material driver this week is <top-breaking-or-working-driver>. Live artifact
-created and a daily 08:00 refresh is scheduled.
+material driver this week is <top-breaking-or-working-driver>.
 ```
 
 ## Example
@@ -20,8 +19,7 @@ created and a daily 08:00 refresh is scheduled.
 
 Revenue <X> (−<N>%), MER <X> (−<N>%). The most material driver this week is
 returning-customer revenue contracting while acquisition spend held flat —
-blended MER fell even though new-customer ROAS was stable. Live artifact
-created and a daily 08:00 refresh is scheduled.
+blended MER fell even though new-customer ROAS was stable.
 ```
 
 ## What NOT to print

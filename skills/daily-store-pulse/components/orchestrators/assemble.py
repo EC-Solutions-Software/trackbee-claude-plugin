@@ -4,8 +4,8 @@ Loads each transform / insight per store in sequence, renders one pulse card per
 store from the view template, builds a factual portfolio header (store count +
 which stores flagged an anomaly today), and stamps the page shell.
 
-Data is baked in at build time — the artifact makes no MCP calls at runtime. A
-paired scheduled task re-runs the skill daily at 08:00 and overwrites the
+Data is baked in at build time — the artifact makes no MCP calls at runtime. An
+optional scheduled task re-runs the skill daily at 08:00 and overwrites the
 artifact in place using the same id.
 
 When a store's payload is missing or empty the card still renders: the
@@ -183,9 +183,9 @@ def _render_dock(items) -> str:
     out = []
     for it in items or []:
         out.append(
-            f'<button type="button" class="dock-link" data-prompt="{_esc(it["prompt"])}">'
+            f'<button type="button" class="dock-link">'
             f'<span class="dock-cmd">{_esc(it["cmd"])}</span>'
-            f'<span class="dock-desc">{_esc(it["desc"])}</span>'
+            f'<span class="dock-desc">{_esc(it["prompt"])}</span>'
             '<span class="dock-cta">Open →</span>'
             '</button>'
         )

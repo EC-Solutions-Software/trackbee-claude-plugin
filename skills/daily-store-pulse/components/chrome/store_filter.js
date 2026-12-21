@@ -1,6 +1,6 @@
 // Daily Store Pulse — store filter glue.
 //
-// The portfolio renders every store the user has access to as one .pulse-card
+// The portfolio renders each selected store as one .pulse-card
 // with a data-store="<id>" attribute. The filter bar holds an "All stores"
 // chip (data-store="all") plus one chip per store. Clicking chips shows/hides
 // cards client-side — no re-fetch. The choice persists to localStorage so

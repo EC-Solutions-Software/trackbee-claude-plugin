@@ -120,6 +120,6 @@ copy against it.
 
 - Output filename: `trackbee-daily-store-pulse-<YYYY-MM-DD>.html`, where the
   date is **yesterday's** (the reference day).
-- Artifact id: `trackbee-daily-store-pulse` — one portfolio artifact for every
-  store, always reused so refreshes overwrite in place.
-- Scheduled task id: `trackbee-daily-store-pulse-refresh`, cron `0 8 * * *`.
+- Artifact id: `trackbee-daily-store-pulse` — one portfolio artifact for the
+  selected stores, always reused so refreshes overwrite in place.
+- Optional scheduled task id: `trackbee-daily-store-pulse-refresh`, cron `0 8 * * *`.
