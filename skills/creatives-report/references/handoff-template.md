@@ -9,8 +9,7 @@ sentences** plus the artifact link — the dashboard does the talking.
 [<Store Name> creatives report](computer:///<abs-path-to-html>)
 
 <N_ADS> active ads this week on <TOTAL_SPEND> spend at <BLENDED_ROAS>× blended
-ROAS; median Meta frequency <FREQ>×. Live artifact created and a daily 8am
-refresh is scheduled.
+ROAS; median Meta frequency <FREQ>×.
 ```
 
 ## Example
@@ -19,7 +18,7 @@ refresh is scheduled.
 [Acme Threads creatives report](computer://<workspace>/acme-threads-creatives-report-2026-05-14.html)
 
 47 active ads this week on £12,400 spend at 2.1× blended ROAS; median Meta
-frequency 2.6×. Live artifact created and a daily 8am refresh is scheduled.
+frequency 2.6×.
 ```
 
 ## What NOT to print

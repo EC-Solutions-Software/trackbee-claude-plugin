@@ -29,7 +29,6 @@ def build(summary, attention, limit=4):
     if flagged:
         items.append({
             "cmd": "/performance",
-            "desc": "See what changed and why",
             "prompt": (f"Show {name}'s ad-account performance over the last 7 days. "
                        f"What changed versus the prior week, broken down by campaign and metric?"),
         })
@@ -37,22 +36,19 @@ def build(summary, attention, limit=4):
     if has_spend:
         items.append({
             "cmd": "/scale-ads-profitably",
-            "desc": "See per-ad ROAS, headroom, and saturation",
             "prompt": (f"For {name}, show each ad's ROAS, spend, frequency, and new-customer share, "
                        f"and how efficiency tracks with spend level."),
         })
 
     items.append({
         "cmd": "/attribution",
-        "desc": "Channel mix, journeys, and funnel rates",
         "prompt": (f"Build the attribution overview for {name} — blended and per-platform contribution, "
                    f"customer journeys, and the conversion rate at each funnel step."),
     })
 
     if creative_flag or has_spend:
         items.append({
-            "cmd": "/creatives-report",
-            "desc": "See per-creative fatigue metrics",
+            "cmd": "/audit-creatives",
             "prompt": (f"Audit {name}'s ad creatives — show CTR, frequency, ROAS, and spend per creative "
                        f"and how each has trended over time."),
         })
@@ -60,7 +56,6 @@ def build(summary, attention, limit=4):
     if not flagged:
         items.append({
             "cmd": "/growth-report",
-            "desc": "See the full profitable-growth metrics",
             "prompt": (f"Build the growth report for {name} — the full metric framework with this week's "
                        f"values versus last week and the week-over-week change for each."),
         })
